@@ -1,0 +1,150 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Chat | PDFMind{% endblock %}
+
+{% block content %}
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fas fa-brain"></i>
+            </div>
+            <span>PDF<span class="brand-highlight">Mind</span></span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <a href="/" class="nav-link">
+            <i class="fas fa-house"></i> Dashboard
+        </a>
+
+        <a href="/" class="nav-link">
+            <i class="fas fa-folder"></i> My Documents
+        </a>
+
+        <a href="#" class="nav-link active">
+            <i class="fas fa-comments"></i> AI Chat
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">U</div>
+            <div>
+                <div class="user-name">My Workspace</div>
+                <div class="user-role">Personal Account</div>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h5>AI Document Chat</h5>
+                <p>Ask questions about your uploaded PDF.</p>
+            </div>
+
+            <a href="/" class="primary-btn">
+                <i class="fas fa-arrow-left"></i>
+                Dashboard
+            </a>
+
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-section">
+
+                <div>
+                    <h2>Chat with your PDF</h2>
+
+                    <p id="documentName">
+                        {{ document.filename }}
+                    </p>
+                </div>
+
+                <div class="welcome-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+
+            </div>
+<div class="chat-history-panel">
+    <h4><i class="fas fa-history"></i> Previous Conversations</h4>
+    <div id="chatHistoryList">
+        <p class="history-empty">Loading conversations...</p>
+    </div>
+</div>
+            <div class="chat-container"
+                 id="chatContainer"
+                 data-document-id="{{ document.id }}">
+
+                <div class="chat-header">
+
+                    <div>
+                        <h4>PDFMind AI Assistant</h4>
+                        <p>
+                            <span class="status-indicator"></span>
+                            Ready to answer your questions
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+
+                    <div class="message assistant-message">
+
+                        <div class="message-avatar">
+                            <i class="fas fa-brain"></i>
+                        </div>
+
+                        <div class="message-content">
+                            <strong>PDFMind AI</strong>
+
+                            <p>
+                                Hello! I've got your document.
+                                Ask me anything about its contents.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="chat-input-area">
+
+                    <textarea
+                        id="questionInput"
+                        placeholder="Ask something about your PDF..."
+                        rows="2"
+                        maxlength="5000"
+                    ></textarea>
+
+                    <button
+                        id="sendQuestionBtn"
+                        class="primary-btn"
+                    >
+                        <i class="fas fa-paper-plane"></i>
+                        Send
+                    </button>
+
+                </div>
+
+                <div class="chat-footer">
+                    AI answers are generated from your uploaded document.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

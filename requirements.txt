@@ -1,0 +1,31 @@
+
+# Backend Framework
+fastapi
+uvicorn[standard]
+
+# PDF Processing
+pypdf
+python-multipart
+
+# AI Integration
+google-genai
+
+# Vector Database
+chromadb
+
+# Database
+sqlalchemy
+
+# Configuration
+python-dotenv
+pydantic
+
+# Frontend Templates
+jinja2
+
+# HTTP Requests
+httpx
+
+# Testing
+pytest
+pymysql
