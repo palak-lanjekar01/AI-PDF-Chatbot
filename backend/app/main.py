@@ -1,26 +1,38 @@
+
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request, Depends, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
 from .database import create_tables, get_db
 from .models import Document
-
-from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
-
 from .config import APP_NAME, BASE_DIR
-from .database import create_tables
 
 from .routes.upload_routes import router as upload_router
 from .routes.chat_routes import router as chat_router
 from .routes.document_routes import router as document_router
 
+
+# Modern FastAPI lifespan configuration
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    create_tables()
+    print("AI PDF CHATBOT BACKEND STARTED SUCCESSFULLY!")
+
+    yield
+
+    print("AI PDF CHATBOT BACKEND SHUTDOWN COMPLETE!")
+
+
 # Initialize FastAPI
 app = FastAPI(
     title=APP_NAME,
     description="AI-powered PDF Question Answering Application",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 
@@ -42,7 +54,6 @@ app.mount(
 
 
 # CORS configuration
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -55,18 +66,11 @@ app.add_middleware(
 )
 
 
-
-# Startup event
-@app.on_event("startup")
-def startup_event():
-    create_tables()
-    print("AI PDF CHATBOT BACKEND STARTED SUCCESSFULLY!")
-
-
 # Register API routes
 app.include_router(upload_router)
 app.include_router(chat_router)
 app.include_router(document_router)
+
 
 # Frontend dashboard
 @app.get("/")
@@ -85,13 +89,15 @@ def health_check():
         "status": "healthy",
         "application": APP_NAME
     }
+
+
+# Chat page
 @app.get("/chat/{document_id}")
 def chat_page(
     document_id: int,
     request: Request,
     db: Session = Depends(get_db)
 ):
-
     document = db.query(Document).filter(
         Document.id == document_id
     ).first()
