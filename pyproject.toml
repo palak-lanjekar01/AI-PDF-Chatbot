@@ -1,3 +1,22 @@
 
+[project]
+name = "ai-pdf-chatbot"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pypdf",
+    "python-multipart",
+    "google-genai",
+    "chromadb",
+    "sqlalchemy",
+    "python-dotenv",
+    "pydantic",
+    "jinja2",
+    "httpx",
+    "pymysql"
+]
+
 [tool.vercel]
 entrypoint = "backend.app.main:app"
